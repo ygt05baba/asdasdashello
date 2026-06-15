@@ -1,0 +1,50 @@
+--MYSQL TABLES
+
+--BOOKS CREATION COMMANDS:
+
+CREATE TABLE `books` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `author` varchar(100) NOT NULL,
+  `available` tinyint(1) DEFAULT '1',
+  `year` int DEFAULT NULL,
+  `genre` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+
+--LOANS CREATION COMMANDS:
+
+CREATE TABLE `loans` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `book_id` int DEFAULT NULL,
+  `member_id` int DEFAULT NULL,
+  `due_date` date DEFAULT NULL,
+  `returned` tinyint(1) DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `book_id` (`book_id`),
+  KEY `member_id` (`member_id`),
+  CONSTRAINT `loans_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`),
+  CONSTRAINT `loans_ibfk_2` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`)
+);
+
+--MEMBERS CREATION COMMANDS:
+
+CREATE TABLE `members` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+);
+
+--USERS CREATION COMMANDS:
+CREATE TABLE `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(80) NOT NULL,
+  `password` varchar(200) NOT NULL,
+  `role` enum('admin','staff','member') NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+);
+
+
